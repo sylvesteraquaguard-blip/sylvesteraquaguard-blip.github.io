@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Tap to call</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;padding:24px 20px 48px;background:linear-gradient(#18233f,#070b16);color:#f3f7ff;font:16px/1.4 system-ui,sans-serif}
+p{margin:0;text-align:center;color:#a9b7d6}
+#n{margin:auto 0;color:#7ce7ff;font:700 clamp(30px,9.5vw,52px)/1.1 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+a{display:block;padding:26px;border-radius:22px;background:#35e08a;color:#04210f;font-size:24px;font-weight:700;text-align:center;text-decoration:none}
+a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+a[hidden]{display:none}
+</style>
+</head>
+<body>
+<p id="n"></p>
+<a id="c" hidden>Call</a>
+<p id="t"></p>
+<script>
+// The number comes after the # in the address, which a browser never sends to a server. Digits only, so no dialer codes.
+function show() {
+  const d = location.hash.slice(1), ok = /^[1-9]\d{8,14}$/.test(d), n = document.getElementById("n"), c = document.getElementById("c");
+  const m = d.match(/^971(\d{1,2})(\d{3})(\d{4})$/);
+  n.textContent = ok ? (m ? "0" + m[1] + " " + m[2] + " " + m[3] : "+" + d) : "No number";
+  c.hidden = !ok;
+  if (ok) c.href = "tel:+" + d; else c.removeAttribute("href");
+  document.getElementById("t").textContent = ok ? "Opens your phone app" : "Open this page from the widget.";
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
